@@ -218,6 +218,8 @@ body{background:#0d1532;font-size:17px;line-height:1.85;letter-spacing:.02em}
 .chips button[aria-pressed=true]{background:#ffd24a;border-color:#ffd24a;color:#1a1300}
 .chips button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .svcs{flex-wrap:wrap;padding-bottom:4px}
+.svcs .r{display:contents}
+@media(max-width:600px){.chips.svcs{display:grid;gap:8px;overflow-x:auto;scrollbar-width:none}.svcs::-webkit-scrollbar{display:none}.svcs .r{display:flex;gap:8px;width:max-content}}
 .svcs button{flex:none}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .topics button{border-radius:12px;justify-content:flex-start;padding:8px 12px;text-align:left;line-height:1.3}
@@ -1488,7 +1490,8 @@ function render(){
 const F={svc:"all",topic:null,word:null,pick:null,go:null,lim:30};
 function renderFilters(){
   const base=items.filter(it=>!F.topic||topicsOf(it).includes(F.topic));
-  $("#fsvc").innerHTML=[["all","すべて"]].concat(SVCS.map(s=>[s,s])).map(([k,n])=>{const c=k==="all"?base.length:base.filter(i=>i.svc===k).length;return `<button data-fsvc="${k}" aria-pressed="${F.svc===k}" style="--c:${SVCC[k]||"#ffd24a"}">${k==="all"?"":"<i></i>"}${esc(n)}<small>${c}</small></button>`}).join("");
+  const sb=[["all","すべて"]].concat(SVCS.map(s=>[s,s])).map(([k,n])=>{const c=k==="all"?base.length:base.filter(i=>i.svc===k).length;return `<button data-fsvc="${k}" aria-pressed="${F.svc===k}" style="--c:${SVCC[k]||"#ffd24a"}">${k==="all"?"":"<i></i>"}${esc(n)}<small>${c}</small></button>`});
+  $("#fsvc").innerHTML=`<div class="r">${sb.slice(0,4).join("")}</div><div class="r">${sb.slice(4).join("")}</div>`;
   $("#trow").innerHTML=TROUBLE.filter(t=>!["code","notice"].includes(t[0])).map(([k,ic,n])=>troubleItem(k,F.svc)?`<button data-trouble="${k}" aria-pressed="${F.pick===k}">${ic} ${esc(n)}</button>`:"").join("");
   const pool=items.filter(it=>F.svc==="all"||it.svc===F.svc);
   $("#ftopic").innerHTML=TOPICS.map(([k,ic,n])=>{const c=pool.filter(i=>topicsOf(i).includes(k)).length;return `<button data-ftopic="${k}" aria-pressed="${F.topic===k}">${ic} ${esc(n)}<small>${c}</small></button>`}).join("");
