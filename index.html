@@ -340,8 +340,11 @@ body[data-fs=l] .tfold>summary small,body[data-fs=xl] .tfold>summary small{displ
 .consult .cBtn{white-space:nowrap}
 .consult .cT{margin:0 0 4px;font-weight:800;color:#ffe9a8;font-size:max(15px,calc(var(--qfs) * 1.02))}
 .consult .cS{margin:0 0 10px;color:#dde3ff;font-size:max(13px,calc(var(--qfs) * .88));line-height:1.7}
-.consult .cBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:#3a76f0;color:#fff;font-weight:800;text-decoration:none;font-size:max(15px,calc(var(--qfs) * .95))}
-.consult .cBtn::before{content:"💬";margin-right:6px}
+.consult .cBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;font-size:max(15px,calc(var(--qfs) * .95))}
+/* Signal相談ボタンは3か所とも同じ見た目（サイトの金色アクセント） */
+.consult .cBtn,.help a.go,.empty a{background:var(--acc);border:1px solid var(--acc);color:var(--onacc);font-weight:800;border-radius:12px;text-decoration:none;box-shadow:0 2px 0 #b8860b}
+.consult .cBtn::before,.help a.go::before,.empty a::before{content:"💬";margin-right:6px}
+.consult .cBtn:hover,.help a.go:hover,.empty a:hover{filter:brightness(1.06)}
 
 @supports (color:light-dark(#000,#fff)){/* VOICE: 頼れる仲間の基地。あたたかく、迷わせない、困りごと解決に一直線
    IDEA: 紅葉の山あいの湖に建つ隊員の基地。夕焼けの空に、掲げたスマホから応援のハートが広がっていく
@@ -1462,7 +1465,7 @@ function renderSteps(){
 }
 /* ---------- cards ---------- */
 function help(){return `<div class="help"><span>🤔 読んでも解決しないときは</span><button data-a="help">相談する</button></div>`}
-function chatLink(){return `<span class="msg">拡散レンジャイSignalグループで聞いてみてね！直接聞きたいときは、サポートレンジャイへ👇</span><a class="go" href="${esc(CHAT_URL)}">サポートレンジャイのSignalを開く</a>`}
+function chatLink(){return `<span class="msg">拡散レンジャイSignalグループで聞いてみてね！直接聞きたいときは、サポートレンジャイへ👇</span><a class="go" href="${esc(CHAT_URL)}">Signalで相談する</a>`}
 function tag(sv){return `<span class="tag" style="--c:${SVCC[sv]}"><i></i>${sv}</span>`}
 function card(it,t,open,showSvc){
   return `<details class="qa" id="${showSvc?"r-":""}${it.id}" data-id="${it.id}"${open?" open":""}><summary>${showSvc?tag(it.svc):""}${hl(it.q,t)}</summary><div class="ans">${body(it,t)}${help()}</div></details>`;
@@ -1524,7 +1527,7 @@ function renderResults(){
   const head=`<summary class="rsum"><span class="rT">${ttl}</span><span class="fS">タップで開く</span></summary>`+(act?`<div class="rbar"><button id="endSearch">✕ リセット</button></div>`:"");
   const rest=S.list.length-F.lim;
   box.innerHTML=`<details class="rbox"${act?" open":""}>`+head+refHTML+ghtml+(S.list.length?(S.mode==="near"?'<p class="near">ぴったりの質問はなかったけど、近そうなものを出したよ👇</p>':"")+S.list.slice(0,F.lim).map(it=>card(it,S.hl,S.list.length<=2,true)).join("")+(rest>0?`<button class="more2" id="more2">もっと見る（あと${rest}件）</button>`:""):
-    `<div class="empty"><p>ぴったりの質問が見つからなかった🙏<br>言葉を短くするか、別の言い方で探してみてね。</p><p>拡散レンジャイSignalグループで聞いてみてね！直接聞きたいときは、サポートレンジャイへ👇</p><a href="${esc(CHAT_URL)}">サポートレンジャイのSignalを開く</a></div>`)+`</details>`;
+    `<div class="empty"><p>ぴったりの質問が見つからなかった🙏<br>言葉を短くするか、別の言い方で探してみてね。</p><p>拡散レンジャイSignalグループで聞いてみてね！直接聞きたいときは、サポートレンジャイへ👇</p><a href="${esc(CHAT_URL)}">Signalで相談する</a></div>`)+`</details>`;
 }
 /* ---------- events ---------- */
 $("#gl").innerHTML=GL.slice().sort((a,b)=>a[0].localeCompare(b[0],"ja")).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
